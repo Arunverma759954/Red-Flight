@@ -11,6 +11,8 @@ const tabs = [
 const tripTypes = ['One way', 'Round trip', 'Multi-city'];
 const travelClasses = ['Economy', 'Premium Economy', 'Business', 'First Class'];
 
+const API_BASE_URL = "https://flight-backend.onrender.com";
+
 export default function SearchForm() {
     const navigate = useNavigate();
     const [activeTab, setActiveTab] = useState(0);
@@ -63,7 +65,7 @@ export default function SearchForm() {
         const fetchSuggestions = async (q, type) => {
             if (q.length < 2) return;
             try {
-                const res = await fetch(`http://localhost:5000/api/flights/suggestions?q=${q}`);
+                const res = await fetch(`${API_BASE_URL}/api/flights/suggestions?q=${encodeURIComponent(q)}`);
                 const data = await res.json();
                 setSuggestions(prev => ({ ...prev, [type]: data }));
                 setShowSuggestions(prev => ({ ...prev, [type]: true }));
@@ -78,7 +80,7 @@ export default function SearchForm() {
         const fetchSuggestions = async (q, type) => {
             if (q.length < 2) return;
             try {
-                const res = await fetch(`http://localhost:5000/api/flights/suggestions?q=${q}`);
+                const res = await fetch(`${API_BASE_URL}/api/flights/suggestions?q=${encodeURIComponent(q)}`);
                 const data = await res.json();
                 setSuggestions(prev => ({ ...prev, [type]: data }));
                 setShowSuggestions(prev => ({ ...prev, [type]: true }));
@@ -117,7 +119,7 @@ export default function SearchForm() {
                 tripType: tripType.toLowerCase().replace(' ', '_')
             };
 
-            const response = await fetch('http://localhost:5000/api/flights/search', {
+            const response = await fetch(`${API_BASE_URL}/api/flights/search`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(searchData),
