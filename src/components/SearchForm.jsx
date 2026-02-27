@@ -11,7 +11,8 @@ const tabs = [
 const tripTypes = ['One way', 'Round trip', 'Multi-city'];
 const travelClasses = ['Economy', 'Premium Economy', 'Business', 'First Class'];
 
-const API_BASE_URL = "https://flight-backend.onrender.com";
+const API_BASE_URL = "https://flight-backend-rtuo.onrender.com";
+const TODAY_DATE = new Date().toISOString().split('T')[0];
 
 export default function SearchForm() {
     const navigate = useNavigate();
@@ -266,6 +267,7 @@ export default function SearchForm() {
                         <div className="relative group">
                             <input
                                 type="date"
+                                min={TODAY_DATE}
                                 value={departDate}
                                 onChange={(e) => setDepartDate(e.target.value)}
                                 className="w-full border border-gray-300 rounded-md py-2.2 md:py-2.5 px-3 md:px-4 text-gray-900 text-sm md:text-base font-medium focus:outline-none focus:ring-2 focus:ring-brand-red cursor-text bg-white"
@@ -278,6 +280,7 @@ export default function SearchForm() {
                             <input
                                 type="date"
                                 disabled={tripType === 'One way'}
+                                min={departDate || TODAY_DATE}
                                 value={returnDate}
                                 onChange={(e) => setReturnDate(e.target.value)}
                                 className="w-full border border-gray-300 rounded-md py-2.2 md:py-2.5 px-3 md:px-4 text-gray-900 text-sm md:text-base font-medium focus:outline-none focus:ring-2 focus:ring-brand-red cursor-text bg-white"

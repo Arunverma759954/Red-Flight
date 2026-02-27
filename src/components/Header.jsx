@@ -9,9 +9,9 @@ const navItems = [
     { icon: PalmtreeIcon, label: 'Holidays' },
     { icon: Briefcase, label: 'Tailor-Made' },
     { icon: Bus, label: 'Tours' },
-    { icon: Ship, label: 'Cruises' },
+    // { icon: Ship, label: 'Cruises' },
     { icon: Tag, label: 'Deals' },
-    { icon: Car, label: 'Cars' },
+    // { icon: Car, label: 'Cars' },
 ];
 
 export default function Header() {
